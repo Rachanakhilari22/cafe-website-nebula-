@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact the Fourfold student team with a question, project idea, or opportunity to collaborate.">
+  <title>Contact — Fourfold</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Fourfold home"><span class="brand-mark" aria-hidden="true">4</span><span>fourfold<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+        <span class="sr-only">Toggle navigation</span><span class="menu-lines" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About us</a>
+        <a class="nav-link nav-contact active" href="contact.html" aria-current="page">Get in touch <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero contact-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> We’d love to hear from you</p>
+        <h1>Let’s start<br><span>a conversation.</span></h1>
+        <p>Have a question, an idea, or an opportunity to collaborate? Send our student team a note.</p>
+      </div>
+      <div class="page-hero-shape" aria-hidden="true"></div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-grid">
+        <div class="contact-aside">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Every good project starts with a hello.</h2>
+          <p>Tell us a little about what you have in mind. We’ll be glad to hear from you.</p>
+          <div class="contact-aside-note">
+            <span class="aside-icon" aria-hidden="true">✳</span>
+            <p><strong>A note about this form</strong><br>This is a front-end demo. Messages are not sent or stored until a form service or backend is connected.</p>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" aria-describedby="name-error" required>
+              <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error" required>
+              <span class="field-error" id="email-error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="subject">What’s this about? <span class="optional">(optional)</span></label>
+            <input id="subject" name="subject" type="text" placeholder="Project idea, question, collaboration…">
+          </div>
+          <div class="form-field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write a few lines to say hello…" aria-describedby="message-error" required></textarea>
+            <span class="field-error" id="message-error" aria-live="polite"></span>
+          </div>
+          <button class="button button-primary form-submit" type="submit">Send your message <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">4</span><span>fourfold<span class="brand-period">.</span></span></a>
+      <p>Made with curiosity by four BSc Computer Science students.</p>
+      <span class="footer-year">© <span data-current-year>2026</span> Fourfold</span>
+    </div>
+  </footer>
+</body>
+</html>
