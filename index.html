@@ -1,122 +1,247 @@
-<!doctype html>
+
+
+=== index.html ===
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet Fourfold, a team of four BSc Computer Science students building thoughtful software and learning together.">
-  <title>Fourfold — Student builders, thoughtful solutions</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe ETOILE - Home</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://www.google.com/url?q=https://fonts.googleapis.com/css2?family%3DPlayfair%2BDisplay:wght@600;700%26family%3DPlus%2BJakarta%2BSans:wght@400;500;600%26display%3Dswap&source=gmail&ust=1798467148897000&sa=E" rel="stylesheet">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Fourfold home">
-        <span class="brand-mark" aria-hidden="true">4</span>
-        <span>fourfold<span class="brand-period">.</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
-        <span class="sr-only">Toggle navigation</span>
-        <span class="menu-lines" aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
-        <a class="nav-link" href="about.html">About us</a>
-        <a class="nav-link nav-contact" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+<header class="navbar">
+<div class="nav-container">
+<a href="#" class="logo">Cafe ETOILE</a>
+<nav class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
 
-  <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Four minds. One team.</p>
-          <h1>Curious students.<br><span>Thoughtful software.</span></h1>
-          <p class="hero-description">We’re four BSc Computer Science students learning by building — turning big ideas into useful, human-centered digital experiences.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="about.html">Meet the team <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#what-we-do">What we do <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-note"><span class="note-line"></span> Currently learning, creating, and collaborating.</div>
-        </div>
-        <div class="hero-art" aria-label="Illustration representing four collaborators">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-center"><span>4</span><small>in sync</small></div>
-          <div class="orbit-card card-top"><span class="avatar avatar-lilac">01</span><span>Ideas</span></div>
-          <div class="orbit-card card-right"><span class="avatar avatar-green">02</span><span>Code</span></div>
-          <div class="orbit-card card-bottom"><span class="avatar avatar-peach">03</span><span>Design</span></div>
-          <div class="orbit-card card-left"><span class="avatar avatar-blue">04</span><span>Teamwork</span></div>
-          <span class="spark spark-one" aria-hidden="true">✳</span>
-          <span class="spark spark-two" aria-hidden="true">✦</span>
-        </div>
-      </div>
-    </section>
+<section id="home" class="hero">
+<div class="hero-content">
+<h1>Welcome to Cafe ETOILE</h1>
+<p>Experience the finest artisan coffee and warm ambiance in town.</p>
+<a href="#menu" class="btn">Explore Menu</a>
+</div>
+</section>
 
-    <section class="intro-strip" aria-label="Our approach">
-      <div class="container strip-inner">
-        <p>Different strengths, shared curiosity.</p>
-        <div class="strip-points">
-          <span><i aria-hidden="true">✳</i> Learn together</span>
-          <span><i aria-hidden="true">↗</i> Build with purpose</span>
-          <span><i aria-hidden="true">◎</i> Keep it human</span>
-        </div>
-      </div>
-    </section>
+<section id="about" class="about">
+<div class="container">
+<h2>About Us</h2>
+<p>At Cafe ETOILE, we believe every cup tells a story. Founded with a passion for exceptional espresso and cozy gatherings, we source the finest ethically grown beans to craft your daily ritual.</p>
+</div>
+</section>
 
-    <section class="section what-section" id="what-we-do">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">A little about our work</p>
-            <h2>Small team, <span>big curiosity.</span></h2>
-          </div>
-          <p>We bring classroom knowledge into real projects, sharing what we know and learning what we don’t.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <div class="feature-icon icon-lilac" aria-hidden="true">&lt;/&gt;</div>
-            <h3>Build with care</h3>
-            <p>We enjoy creating clear, dependable digital experiences — from the first sketch to the final detail.</p>
-            <span class="feature-number">01</span>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon icon-green" aria-hidden="true">↗</div>
-            <h3>Learn by doing</h3>
-            <p>Each project is a chance to explore new tools, strengthen our fundamentals, and grow as developers.</p>
-            <span class="feature-number">02</span>
-          </article>
-          <article class="feature-card">
-            <div class="feature-icon icon-peach" aria-hidden="true">◎</div>
-            <h3>Work as one</h3>
-            <p>We plan together, communicate openly, and use collaboration to make every contribution count.</p>
-            <span class="feature-number">03</span>
-          </article>
-        </div>
-      </div>
-    </section>
+<section id="menu" class="menu-preview">
+<div class="container">
+<h2>Signature Menu</h2>
+<div class="menu-grid">
+<div class="menu-card">
+<h3>ETOILE Signature Latte</h3>
+<p>Rich espresso paired with velvety steamed milk and a hint of vanilla.</p>
+</div>
+<div class="menu-card">
+<h3>Classic Espresso</h3>
+<p>Bold, rich, and perfectly extracted for the true coffee connoisseur.</p>
+</div>
+<div class="menu-card">
+<h3>Artisan Croissant</h3>
+<p>Flaky, buttery pastry baked fresh every morning.</p>
+</div>
+</div>
+</div>
+</section>
 
-    <section class="cta-section">
-      <div class="container cta-card">
-        <div>
-          <p class="eyebrow">Let’s make something useful</p>
-          <h2>Have an idea or a question?</h2>
-          <p>We’d love to hear what you’re working on.</p>
-        </div>
-        <a class="button button-light" href="contact.html">Say hello <span aria-hidden="true">↗</span></a>
-        <span class="cta-decoration" aria-hidden="true">✳</span>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">4</span><span>fourfold<span class="brand-period">.</span></span></a>
-      <p>Made with curiosity by four BSc Computer Science students.</p>
-      <span class="footer-year">© <span data-current-year>2026</span> Fourfold</span>
-    </div>
-  </footer>
+<footer id="contact" class="footer">
+<div class="container">
+<p>Contact us at: hello@cafeetoile.com | Visit us daily from 7 AM - 7 PM</p>
+<p>&copy; 2026 Cafe ETOILE. All rights reserved.</p>
+</div>
+</footer>
 </body>
 </html>
+
+=== style.css ===
+/* Base Styles */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+background-color: #fdfbf7;
+color: #2c221e;
+line-height: 1.6;
+}
+
+h1, h2, h3 {
+font-family: 'Playfair Display', serif;
+}
+
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 2rem;
+}
+
+/* Navbar */
+.navbar {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+background-color: #fdfbf7;
+box-shadow: 0 2px 10px rgba(44, 34, 30, 0.05);
+z-index: 1000;
+}
+
+.nav-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+max-width: 1100px;
+margin: 0 auto;
+padding: 1.2rem 2rem;
+}
+
+.logo {
+font-family: 'Playfair Display', serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: #2c221e;
+text-decoration: none;
+}
+
+.nav-links {
+display: flex;
+gap: 2rem;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #2c221e;
+font-weight: 500;
+transition: color 0.3s;
+}
+
+.nav-links a:hover {
+color: #b08d57;
+}
+
+/* Hero Section */
+.hero {
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+background: linear-gradient(rgba(44, 34, 30, 0.5), rgba(44, 34, 30, 0.5)), url('https://www.google.com/url?q=https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto%3Dformat%26fit%3Dcrop%26w%3D1920%26q%3D80&source=gmail&ust=1798467148897000&sa=E') no-repeat center center/cover;
+color: #fdfbf7;
+padding: 0 1rem;
+}
+
+.hero-content h1 {
+font-size: 3.5rem;
+margin-bottom: 1rem;
+}
+
+.hero-content p {
+font-size: 1.2rem;
+margin-bottom: 2rem;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.btn {
+display: inline-block;
+background-color: #fdfbf7;
+color: #2c221e;
+padding: 0.8rem 2rem;
+border-radius: 4px;
+text-decoration: none;
+font-weight: 600;
+transition: background 0.3s;
+}
+
+.btn:hover {
+background-color: #b08d57;
+color: #fdfbf7;
+}
+
+/* About Section */
+.about {
+padding: 6rem 0;
+text-align: center;
+}
+
+.about h2 {
+font-size: 2.5rem;
+margin-bottom: 1.5rem;
+}
+
+.about p {
+max-width: 700px;
+margin: 0 auto;
+font-size: 1.1rem;
+color: #554843;
+}
+
+/* Menu Preview */
+.menu-preview {
+padding: 6rem 0;
+background-color: #f4efe6;
+}
+
+.menu-preview h2 {
+text-align: center;
+font-size: 2.5rem;
+margin-bottom: 3rem;
+}
+
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+}
+
+.menu-card {
+background: #fdfbf7;
+padding: 2.5rem;
+border-radius: 8px;
+box-shadow: 0 4px 15px rgba(44, 34, 30, 0.05);
+}
+
+.menu-card h3 {
+font-size: 1.5rem;
+margin-bottom: 1rem;
+}
+
+.menu-card p {
+color: #554843;
+}
+
+/* Footer */
+.footer {
+background-color: #2c221e;
+color: #fdfbf7;
+text-align: center;
+padding: 3rem 0;
+}
+
+.footer p {
+margin-bottom: 0.5rem;
+color: #d1c7be;
+}
+
+
+
+
