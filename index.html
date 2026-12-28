@@ -1,248 +1,329 @@
-
-
-=== index.html ===
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cafe ETOILE - Home</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://www.google.com/url?q=https://fonts.googleapis.com/css2?family%3DPlayfair%2BDisplay:wght@600;700%26family%3DPlus%2BJakarta%2BSans:wght@400;500;600%26display%3Dswap&source=gmail&ust=1798467148897000&sa=E" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Étoile – A cozy artisan café serving freshly roasted coffee, delicate French pastries, and warm hospitality.">
+  <title>Café Étoile | Artisan Coffee &amp; Pastries</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Link to teammate's CSS file (update path if inside a css/ folder) -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="navbar">
-<div class="nav-container">
-<a href="#" class="logo">Cafe ETOILE</a>
-<nav class="nav-links">
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#menu">Menu</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
-</header>
 
-<section id="home" class="hero">
-<div class="hero-content">
-<h1>Welcome to Cafe ETOILE</h1>
-<p>Experience the finest artisan coffee and warm ambiance in town.</p>
-<a href="#menu" class="btn">Explore Menu</a>
-</div>
-</section>
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" aria-label="Café Étoile Home">
+        Café <span>Étoile</span>
+      </a>
 
-<section id="about" class="about">
-<div class="container">
-<h2>About Us</h2>
-<p>At Cafe ETOILE, we believe every cup tells a story. Founded with a passion for exceptional espresso and cozy gatherings, we source the finest ethically grown beans to craft your daily ritual.</p>
-</div>
-</section>
+      <!-- Mobile menu button (hook up in script.js) -->
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
 
-<section id="menu" class="menu-preview">
-<div class="container">
-<h2>Signature Menu</h2>
-<div class="menu-grid">
-<div class="menu-card">
-<h3>ETOILE Signature Latte</h3>
-<p>Rich espresso paired with velvety steamed milk and a hint of vanilla.</p>
-</div>
-<div class="menu-card">
-<h3>Classic Espresso</h3>
-<p>Bold, rich, and perfectly extracted for the true coffee connoisseur.</p>
-</div>
-<div class="menu-card">
-<h3>Artisan Croissant</h3>
-<p>Flaky, buttery pastry baked fresh every morning.</p>
-</div>
-</div>
-</div>
-</section>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="menu.html" class="nav-link">Menu</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="contact.html#reservation" class="btn btn-small">Reserve a Table</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<footer id="contact" class="footer">
-<div class="container">
-<p>Contact us at: hello@cafeetoile.com | Visit us daily from 7 AM - 7 PM</p>
-<p>&copy; 2026 Cafe ETOILE. All rights reserved.</p>
-</div>
-</footer>
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-subtitle">Artisan Coffee &amp; French Pastries</p>
+          <h1>A Little Taste of Starlight in Every Cup</h1>
+          <p class="hero-description">
+            Welcome to Café Étoile — where freshly roasted beans, flaky butter croissants,
+            and cozy conversations come together from morning until dusk.
+          </p>
+          <div class="hero-buttons">
+            <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+            <a href="about.html" class="btn btn-outline">Our Story</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1512663827140-3ef55c96cd49?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Barista brewing fresh espresso inside Café Étoile"
+            class="hero-img"
+            width="600"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights" aria-label="Why visit Café Étoile">
+      <div class="container highlights-grid">
+        <article class="highlight-card">
+          <h3>Freshly Roasted Beans</h3>
+          <p>Small-batch Arabica beans roasted locally every week for rich aroma and smooth flavor.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Baked Every Morning</h3>
+          <p>Our croissants, tarts, and brioche are crafted in-house at dawn using real butter.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Warm &amp; Cozy Space</h3>
+          <p>Unwind with soft music, free Wi-Fi, and comfortable seating perfect for work or catching up.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Menu Section -->
+    <section class="featured-menu" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Customer Favorites</p>
+          <h2>Signature Creations</h2>
+          <p>Handpicked delights that keep our guests coming back every day.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <img
+              src="https://images.unsplash.com/photo-1503481766315-7a586b20f66d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Café Étoile signature vanilla cinnamon latte with latte art in a white ceramic cup"
+              class="menu-card-img"
+              width="400"
+              loading="lazy"
+            >
+            <div class="menu-card-body">
+              <div class="menu-card-header">
+                <h3>Starlight Vanilla Latte</h3>
+                <span class="price">$5.50</span>
+              </div>
+              <p>Double espresso blended with velvety steamed milk, Madagascar vanilla, and a hint of cinnamon.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <img
+              src="https://images.unsplash.com/photo-1755880040259-72569249d7f3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Golden flaky French butter croissant served alongside coffee on a wooden table"
+              class="menu-card-img"
+              width="400"
+              loading="lazy"
+            >
+            <div class="menu-card-body">
+              <div class="menu-card-header">
+                <h3>Classic Butter Croissant</h3>
+                <span class="price">$4.00</span>
+              </div>
+              <p>Crisp, golden layers on the outside and soft, buttery honeycomb pastry on the inside.</p>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <img
+              src="https://images.unsplash.com/photo-1687570419256-8a1855084354?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI5fHx8ZW58MHx8fHx8"
+              alt="French dark chocolate éclair topped with cocoa nibs"
+              class="menu-card-img"
+              width="400"
+              loading="lazy"
+            >
+            <div class="menu-card-body">
+              <div class="menu-card-header">
+                <h3>Dark Chocolate Éclair</h3>
+                <span class="price">$4.75</span>
+              </div>
+              <p>Delicate choux pastry filled with silky vanilla cream and topped with 70% dark chocolate ganache.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-cta">
+          <a href="menu.html" class="btn btn-primary">View Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="about-preview" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Cozy interior of Café Étoile with curved counter and warm seating"
+            width="550"
+            loading="lazy"
+          >
+        </div>
+        <div class="about-content">
+          <p class="section-tag">About Us</p>
+          <h2>Inspired by Parisian Evenings</h2>
+          <p>
+            Named after the French word for <em>star</em>, Café Étoile was created as a
+            neighborhood sanctuary where every guest can slow down and savor the moment.
+            Whether you are grabbing a morning espresso or lingering over dessert, you are
+            always welcome at our table.
+          </p>
+          <a href="about.html" class="btn btn-outline-dark">Read Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Café Gallery Section -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-tag">Inside Café Étoile</p>
+          <h2>Moments from Our Café</h2>
+          <p>Fresh pours, warm pastries, and peaceful corners waiting for you.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1572829584270-b5fd91a5d1d2?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Cup of cappuccino with latte art on a wooden café table"
+              width="350"
+              loading="lazy"
+            >
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1706973912081-3c19ff61d8c9?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Freshly baked plate of golden brown croissants"
+              width="350"
+              loading="lazy"
+            >
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1694874614836-96c5f47fc221?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Small round wooden café table with shelves of coffee beans"
+              width="350"
+              loading="lazy"
+            >
+          </figure>
+          <figure class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1616534900631-c875e41ab2c8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Delicate French éclairs plated with tea and lavender"
+              width="350"
+              loading="lazy"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit / Hours Banner -->
+    <section class="visit-banner" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <p class="section-tag">Drop By</p>
+          <h2>Visit Café Étoile</h2>
+          <p>124 Rue de la Lumière, Coffee District</p>
+          <p><strong>Phone:</strong> (555) 234-5678</p>
+        </div>
+        <div class="visit-hours">
+          <h3>Opening Hours</h3>
+          <ul>
+            <li><span>Monday – Friday:</span> 7:30 AM – 8:00 PM</li>
+            <li><span>Saturday:</span> 8:00 AM – 9:00 PM</li>
+            <li><span>Sunday:</span> 8:30 AM – 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup Section (great for JS validation) -->
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter-content">
+        <h2>Join the Étoile Circle</h2>
+        <p>Subscribe for seasonal drink launches, fresh pastry alerts, and weekend tasting invites.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+          >
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <!-- JS teammate can display validation/confirmation text here -->
+        <p class="form-message" id="newsletter-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">Café <span>Étoile</span></a>
+        <p>Freshly roasted coffee, handcrafted French pastries, and a warm corner waiting just for you.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <ul>
+          <li>124 Rue de la Lumière</li>
+          <li>hello@cafeetoile.com</li>
+          <li>(555) 234-5678</li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Café Étoile. All rights reserved. Photos via Unsplash.</p>
+    </div>
+  </footer>
+
+  <!-- Link to teammate's JavaScript file (update path if inside a js/ folder) -->
+  <script src="script.js"></script>
 </body>
 </html>
-
-=== style.css ===
-/* Base Styles */
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-
-body {
-font-family: 'Plus Jakarta Sans', sans-serif;
-background-color: #fdfbf7;
-color: #2c221e;
-line-height: 1.6;
-}
-
-h1, h2, h3 {
-font-family: 'Playfair Display', serif;
-}
-
-.container {
-max-width: 1100px;
-margin: 0 auto;
-padding: 0 2rem;
-}
-
-/* Navbar */
-.navbar {
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-background-color: #fdfbf7;
-box-shadow: 0 2px 10px rgba(44, 34, 30, 0.05);
-z-index: 1000;
-}
-
-.nav-container {
-display: flex;
-justify-content: space-between;
-align-items: center;
-max-width: 1100px;
-margin: 0 auto;
-padding: 1.2rem 2rem;
-}
-
-.logo {
-font-family: 'Playfair Display', serif;
-font-size: 1.5rem;
-font-weight: 700;
-color: #2c221e;
-text-decoration: none;
-}
-
-.nav-links {
-display: flex;
-gap: 2rem;
-}
-
-.nav-links a {
-text-decoration: none;
-color: #2c221e;
-font-weight: 500;
-transition: color 0.3s;
-}
-
-.nav-links a:hover {
-color: #b08d57;
-}
-
-/* Hero Section */
-.hero {
-height: 100vh;
-display: flex;
-align-items: center;
-justify-content: center;
-text-align: center;
-background: linear-gradient(rgba(44, 34, 30, 0.5), rgba(44, 34, 30, 0.5)), url('https://www.google.com/url?q=https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto%3Dformat%26fit%3Dcrop%26w%3D1920%26q%3D80&source=gmail&ust=1798467148897000&sa=E') no-repeat center center/cover;
-color: #fdfbf7;
-padding: 0 1rem;
-}
-
-.hero-content h1 {
-font-size: 3.5rem;
-margin-bottom: 1rem;
-}
-
-.hero-content p {
-font-size: 1.2rem;
-margin-bottom: 2rem;
-max-width: 600px;
-margin-left: auto;
-margin-right: auto;
-}
-
-.btn {
-display: inline-block;
-background-color: #fdfbf7;
-color: #2c221e;
-padding: 0.8rem 2rem;
-border-radius: 4px;
-text-decoration: none;
-font-weight: 600;
-transition: background 0.3s;
-}
-
-.btn:hover {
-background-color: #b08d57;
-color: #fdfbf7;
-}
-
-/* About Section */
-.about {
-padding: 6rem 0;
-text-align: center;
-}
-
-.about h2 {
-font-size: 2.5rem;
-margin-bottom: 1.5rem;
-}
-
-.about p {
-max-width: 700px;
-margin: 0 auto;
-font-size: 1.1rem;
-color: #554843;
-}
-
-/* Menu Preview */
-.menu-preview {
-padding: 6rem 0;
-background-color: #f4efe6;
-}
-
-.menu-preview h2 {
-text-align: center;
-font-size: 2.5rem;
-margin-bottom: 3rem;
-}
-
-.menu-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: 2rem;
-}
-
-.menu-card {
-background: #fdfbf7;
-padding: 2.5rem;
-border-radius: 8px;
-box-shadow: 0 4px 15px rgba(44, 34, 30, 0.05);
-}
-
-.menu-card h3 {
-font-size: 1.5rem;
-margin-bottom: 1rem;
-}
-
-.menu-card p {
-color: #554843;
-}
-
-/* Footer */
-.footer {
-background-color: #2c221e;
-color: #fdfbf7;
-text-align: center;
-padding: 3rem 0;
-}
-
-.footer p {
-margin-bottom: 0.5rem;
-color: #d1c7be;
-}
-<\style>
-
 
 
 
