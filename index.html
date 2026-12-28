@@ -1,327 +1,1303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Café Étoile – A cozy artisan café serving freshly roasted coffee, delicate French pastries, and warm hospitality.">
-  <title>Café Étoile | Artisan Coffee &amp; Pastries</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Étoile | Artisan Coffee &amp; Bakery</title>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Google Fonts (matches gallery.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Link to teammate's CSS file (update path if inside a css/ folder) -->
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* =========================
+       CSS Variables & Reset
+    ========================= */
+    :root {
+      --bg-cream: #faf6f0;
+      --bg-warm: #f2e9dd;
+      --surface: #ffffff;
+      --espresso: #2b1b12;
+      --roast: #4a3123;
+      --caramel: #c08552;
+      --caramel-dark: #a66c3c;
+      --text-main: #2e241f;
+      --text-muted: #76655b;
+      --border: #e7ddd1;
+      --shadow: 0 10px 28px rgba(43, 27, 18, 0.08);
+      --radius: 14px;
+      --transition: 0.3s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Offset anchor targets so sticky navbar doesn't cover headings */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* =========================
+       Buttons
+    ========================= */
+    .btn {
+      display: inline-block;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.78rem 1.75rem;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.86rem;
+    }
+
+    .btn-primary {
+      background-color: var(--caramel);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--caramel-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.75);
+      color: #fff;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #fff;
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      border-color: var(--espresso);
+      color: var(--espresso);
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--espresso);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       Navigation Bar
+    ========================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 246, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--espresso);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--caramel);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .nav-links a:not(.btn) {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--roast);
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--caramel);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:not(.btn):hover,
+    .nav-links a:not(.btn).active {
+      color: var(--caramel-dark);
+    }
+
+    .nav-links a:not(.btn):hover::after,
+    .nav-links a:not(.btn).active::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.25rem;
+      color: var(--espresso);
+      cursor: pointer;
+    }
+
+    /* =========================
+       Home / Hero Section
+    ========================= */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(32, 19, 12, 0.55), rgba(32, 19, 12, 0.74)),
+        url("https://images.unsplash.com/photo-1749996089724-268703b8c4dc?fm=jpg&q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D")
+          center / cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 5.5rem 1.5rem 4rem;
+    }
+
+    .hero-content {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.82rem;
+      color: #f3d2b3;
+      margin-bottom: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 6vw, 4.25rem);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      color: #f3c89c;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #f5ece3;
+      max-width: 590px;
+      margin: 0 auto 2.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hero-meta {
+      margin-top: 3.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem 2.5rem;
+      font-size: 0.86rem;
+      color: #eadbc9;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================
+       Section Common Styles
+    ========================= */
+    .section {
+      padding: 4.75rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 610px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--caramel-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+      color: var(--espresso);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================
+       Highlights Strip
+    ========================= */
+    .highlights {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .highlight-item {
+      padding: 0.5rem 1rem;
+    }
+
+    .highlight-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 0.95rem;
+      border-radius: 50%;
+      background-color: var(--bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    .highlight-item h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       About / Story Section
+    ========================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+      color: var(--espresso);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .stat-num {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--espresso);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       Interactive Menu Section
+    ========================= */
+    .menu-section {
+      background-color: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .tab-btn {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--roast);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--caramel);
+      color: var(--caramel-dark);
+    }
+
+    .tab-btn.active {
+      background-color: var(--espresso);
+      border-color: var(--espresso);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .menu-grid.hidden {
+      display: none;
+    }
+
+    .menu-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 6px 18px rgba(43, 27, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+      color: var(--espresso);
+    }
+
+    .menu-price {
+      font-weight: 600;
+      color: var(--caramel-dark);
+      white-space: nowrap;
+      font-size: 0.96rem;
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       Gallery Preview Section
+    ========================= */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .preview-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .preview-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .preview-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .preview-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(32, 19, 12, 0.78), transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.1rem 1.25rem;
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+    }
+
+    .section-cta {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    /* =========================
+       Guest Reviews
+    ========================= */
+    .reviews-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .review-stars {
+      color: var(--caramel);
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-card p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--roast);
+    }
+
+    /* =========================
+       Contact & Visit Section
+    ========================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background-color: var(--espresso);
+      color: #f6eee6;
+      border-radius: 16px;
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .info-row {
+      margin-bottom: 1.2rem;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #f3c89c;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-row p {
+      font-size: 0.94rem;
+      color: #eadfd4;
+    }
+
+    .contact-form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.65rem;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-form-card .form-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--roast);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.92rem;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--caramel);
+      background-color: #fff;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-message {
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      min-height: 1.2em;
+      font-weight: 500;
+      color: var(--caramel-dark);
+    }
+
+    /* =========================
+       Footer (matches gallery.html)
+    ========================= */
+    footer {
+      background-color: var(--espresso);
+      color: #dfd3c8;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-meta {
+      font-size: 0.88rem;
+      color: #bba99a;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links a:hover {
+      color: #f3c89c;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: #938172;
+    }
+
+    /* =========================
+       Responsive Breakpoints
+    ========================= */
+    @media (max-width: 960px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background-color: var(--bg-cream);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .highlights-grid,
+      .menu-grid,
+      .preview-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 5.5rem 1.25rem 4rem;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+
+      .contact-info-card,
+      .contact-form-card {
+        padding: 1.75rem 1.4rem;
+      }
+
+      .about-stats {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- ==================== HEADER & NAVIGATION ==================== -->
-  <header class="site-header" id="header">
-    <div class="container nav-container">
-      <a href="index.html" class="logo" aria-label="Café Étoile Home">
-        Café <span>Étoile</span>
-      </a>
-
-      <!-- Mobile menu button (hook up in script.js) -->
+  <!-- Header / Navigation -->
+  <!-- Note: #about, #menu, #contact smoothly scroll on this Home page.
+       If your team adds separate pages later, replace them with about.html, menu.html, contact.html -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand">Café <span>Étoile</span></a>
       <button
-        class="nav-toggle"
-        id="nav-toggle"
-        type="button"
+        class="menu-toggle"
+        id="menuToggle"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        aria-controls="nav-menu"
       >
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
+        &#9776;
       </button>
-
-      <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
-          <li><a href="menu.html" class="nav-link">Menu</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-          <li><a href="contact.html#reservation" class="btn btn-small">Reserve a Table</a></li>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="btn btn-primary btn-sm">Reserve</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
   <main>
-
-    <!-- Hero Section -->
+    <!-- Home / Hero Section -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <p class="hero-subtitle">Artisan Coffee &amp; French Pastries</p>
-          <h1>A Little Taste of Starlight in Every Cup</h1>
-          <p class="hero-description">
-            Welcome to Café Étoile — where freshly roasted beans, flaky butter croissants,
-            and cozy conversations come together from morning until dusk.
-          </p>
-          <div class="hero-buttons">
-            <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
-            <a href="about.html" class="btn btn-outline">Our Story</a>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to Café Étoile</p>
+        <h1>Freshly Brewed Mornings, <em>Crafted Slowly</em></h1>
+        <p>
+          Your neighborhood corner for small-batch specialty coffee, flaky
+          butter croissants, and warm, unhurried conversations under soft light.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a href="gallery.html" class="btn btn-outline-light">View Gallery</a>
+        </div>
+        <div class="hero-meta">
+          <span>&#9719; Open Daily: 8:00 AM &ndash; 9:00 PM</span>
+          <span>&#128205; 24 Maple Street, Near Central Park</span>
+          <span>&#9749; Dine-In &amp; Takeaway</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="highlights" aria-label="Cafe highlights">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">&#9749;</div>
+            <h3>Single-Origin Beans</h3>
+            <p>Ethically sourced Arabica beans roasted fresh in small batches every week.</p>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">&#129360;</div>
+            <h3>Baked Every Dawn</h3>
+            <p>Warm croissants, sourdough loaves, and seasonal tarts straight from our oven.</p>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">&#127807;</div>
+            <h3>Cozy Atmosphere</h3>
+            <p>Sunlit tables, calm playlists, and free Wi-Fi made for reading or catching up.</p>
           </div>
         </div>
-        <div class="hero-media">
-          <img
-            src="https://images.unsplash.com/photo-1512663827140-3ef55c96cd49?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-            alt="Barista brewing fresh espresso inside Café Étoile"
-            class="hero-img"
-            width="600"
-          >
+      </div>
+    </section>
+
+    <!-- About / Story Section -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1771681208411-37d088e04ff9?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Inside Café Étoile espresso bar"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-content">
+            <p class="section-eyebrow">Our Story</p>
+            <h2 id="aboutHeading">A Quiet Corner Inspired by Parisian Mornings</h2>
+            <p>
+              Café Étoile began with a simple idea: build a welcoming room where
+              every cup is pulled with patience and every pastry leaves the oven
+              golden and crisp.
+            </p>
+            <p>
+              From our house espresso blend to weekend brunch platters, we pair
+              honest ingredients with warm hospitality—whether you stay for five
+              minutes or an entire afternoon.
+            </p>
+            <div class="about-stats">
+              <div>
+                <div class="stat-num">12+</div>
+                <div class="stat-label">Coffee Blends</div>
+              </div>
+              <div>
+                <div class="stat-num">18</div>
+                <div class="stat-label">Daily Bakes</div>
+              </div>
+              <div>
+                <div class="stat-num">4.9&#9733;</div>
+                <div class="stat-label">Guest Rating</div>
+              </div>
+            </div>
+            <a href="#menu" class="btn btn-primary">Discover Our Menu</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Highlights Section -->
-    <section class="highlights" aria-label="Why visit Café Étoile">
-      <div class="container highlights-grid">
-        <article class="highlight-card">
-          <h3>Freshly Roasted Beans</h3>
-          <p>Small-batch Arabica beans roasted locally every week for rich aroma and smooth flavor.</p>
-        </article>
-        <article class="highlight-card">
-          <h3>Baked Every Morning</h3>
-          <p>Our croissants, tarts, and brioche are crafted in-house at dawn using real butter.</p>
-        </article>
-        <article class="highlight-card">
-          <h3>Warm &amp; Cozy Space</h3>
-          <p>Unwind with soft music, free Wi-Fi, and comfortable seating perfect for work or catching up.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Featured Menu Section -->
-    <section class="featured-menu" id="featured">
+    <!-- Interactive Menu Section -->
+    <section class="section menu-section" id="menu" aria-labelledby="menuHeading">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Customer Favorites</p>
-          <h2>Signature Creations</h2>
-          <p>Handpicked delights that keep our guests coming back every day.</p>
+          <p class="section-eyebrow">Freshly Prepared</p>
+          <h2 id="menuHeading">Our Signature Menu</h2>
+          <p>Switch categories below to explore our handcrafted drinks and daily bakes.</p>
         </div>
 
-        <div class="menu-grid">
-          <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1503481766315-7a586b20f66d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Café Étoile signature vanilla cinnamon latte with latte art in a white ceramic cup"
-              class="menu-card-img"
-              width="400"
-              loading="lazy"
-            >
-            <div class="menu-card-body">
-              <div class="menu-card-header">
-                <h3>Starlight Vanilla Latte</h3>
-                <span class="price">$5.50</span>
-              </div>
-              <p>Double espresso blended with velvety steamed milk, Madagascar vanilla, and a hint of cinnamon.</p>
-            </div>
-          </article>
+        <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+          <button class="tab-btn active" data-tab="coffee" role="tab" aria-selected="true">Coffee &amp; Brews</button>
+          <button class="tab-btn" data-tab="pastries" role="tab" aria-selected="false">Pastries &amp; Bakes</button>
+          <button class="tab-btn" data-tab="brunch" role="tab" aria-selected="false">Breakfast &amp; Brunch</button>
+        </div>
 
+        <!-- Coffee Tab -->
+        <div class="menu-grid" id="tab-coffee" role="tabpanel">
           <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1755880040259-72569249d7f3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Golden flaky French butter croissant served alongside coffee on a wooden table"
-              class="menu-card-img"
-              width="400"
-              loading="lazy"
-            >
-            <div class="menu-card-body">
-              <div class="menu-card-header">
-                <h3>Classic Butter Croissant</h3>
-                <span class="price">$4.00</span>
-              </div>
-              <p>Crisp, golden layers on the outside and soft, buttery honeycomb pastry on the inside.</p>
+            <div class="menu-card-top">
+              <h3>Signature Étoile Latte</h3>
+              <span class="menu-price">&#8377;210</span>
             </div>
+            <p>Velvety steamed milk poured over our house double espresso with light caramel notes.</p>
           </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Classic Cappuccino</h3>
+              <span class="menu-price">&#8377;190</span>
+            </div>
+            <p>Balanced espresso, rich microfoam, and a light dusting of cocoa.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>18-Hour Cold Brew</h3>
+              <span class="menu-price">&#8377;230</span>
+            </div>
+            <p>Slow-steeped single-origin brew served crisp over crystal ice.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Hazelnut Mocha</h3>
+              <span class="menu-price">&#8377;240</span>
+            </div>
+            <p>Dark Belgian chocolate melted with espresso, roasted hazelnut syrup, and milk.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Pour-Over (V60)</h3>
+              <span class="menu-price">&#8377;200</span>
+            </div>
+            <p>Clean, floral filter coffee highlighting the season's best estate beans.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Iced Vanilla Espresso</h3>
+              <span class="menu-price">&#8377;220</span>
+            </div>
+            <p>Chilled espresso layered with house Madagascar vanilla bean milk.</p>
+          </article>
+        </div>
 
+        <!-- Pastries Tab -->
+        <div class="menu-grid hidden" id="tab-pastries" role="tabpanel">
           <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1687570419256-8a1855084354?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI5fHx8ZW58MHx8fHx8"
-              alt="French dark chocolate éclair topped with cocoa nibs"
-              class="menu-card-img"
-              width="400"
-              loading="lazy"
-            >
-            <div class="menu-card-body">
-              <div class="menu-card-header">
-                <h3>Dark Chocolate Éclair</h3>
-                <span class="price">$4.75</span>
-              </div>
-              <p>Delicate choux pastry filled with silky vanilla cream and topped with 70% dark chocolate ganache.</p>
+            <div class="menu-card-top">
+              <h3>Butter Croissant</h3>
+              <span class="menu-price">&#8377;160</span>
             </div>
+            <p>Classic flaky pastry laminated with cultured butter and baked golden every dawn.</p>
           </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Pain au Chocolat</h3>
+              <span class="menu-price">&#8377;185</span>
+            </div>
+            <p>Crisp croissant dough wrapped around two batons of rich dark chocolate.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Almond Bostock</h3>
+              <span class="menu-price">&#8377;195</span>
+            </div>
+            <p>Toasted brioche topped with orange-blossom syrup and roasted almond frangipane.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Classic Cheesecake Slice</h3>
+              <span class="menu-price">&#8377;260</span>
+            </div>
+            <p>Creamy baked vanilla cheesecake finished with a tangy berry compote.</p>
+          </article>
+        </div>
+
+        <!-- Brunch Tab -->
+        <div class="menu-grid hidden" id="tab-brunch" role="tabpanel">
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Morning Platter</h3>
+              <span class="menu-price">&#8377;340</span>
+            </div>
+            <p>Sourdough toast, whipped butter, house jam, mini croissant, and any hot brew.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Avocado Tartine</h3>
+              <span class="menu-price">&#8377;290</span>
+            </div>
+            <p>Smashed avocado, chili flakes, cherry tomatoes, and herbs on rustic sourdough.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Mushroom Melt Sandwich</h3>
+              <span class="menu-price">&#8377;280</span>
+            </div>
+            <p>Garlic-roasted mushrooms, caramelized onions, and melted cheddar pressed crisp.</p>
+          </article>
+          <article class="menu-card">
+            <div class="menu-card-top">
+              <h3>Berry &amp; Granola Bowl</h3>
+              <span class="menu-price">&#8377;250</span>
+            </div>
+            <p>Thick Greek yogurt topped with honey-toasted oat granola and seasonal fruit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Preview Section -->
+    <section class="section" id="gallery" aria-labelledby="galleryPreviewHeading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Inside Café Étoile</p>
+          <h2 id="galleryPreviewHeading">A Glimpse of Our Space</h2>
+          <p>Snapshots from our morning pours, sunlit tables, and dessert counter.</p>
+        </div>
+
+        <div class="preview-grid">
+          <a href="gallery.html" class="preview-card" aria-label="Open full photo gallery">
+            <img
+              src="https://images.unsplash.com/photo-1784639694735-af4cd4d95092?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Iced coffee beside an open magazine"
+              loading="lazy"
+            />
+            <span class="preview-caption">Slow Morning Pours</span>
+          </a>
+          <a href="gallery.html" class="preview-card" aria-label="Open full photo gallery">
+            <img
+              src="https://images.unsplash.com/photo-1530174883092-c2a7aa3f1cfe?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Latte art next to a flaky croissant"
+              loading="lazy"
+            />
+            <span class="preview-caption">Classic Pairings</span>
+          </a>
+          <a href="gallery.html" class="preview-card" aria-label="Open full photo gallery">
+            <img
+              src="https://images.unsplash.com/photo-1779258355887-b1cd7b278b82?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Cafe dessert display surrounded by indoor plants"
+              loading="lazy"
+            />
+            <span class="preview-caption">Calm Ambiance</span>
+          </a>
         </div>
 
         <div class="section-cta">
-          <a href="menu.html" class="btn btn-primary">View Full Menu</a>
+          <a href="gallery.html" class="btn btn-outline-dark">View Full Gallery</a>
         </div>
       </div>
     </section>
 
-    <!-- About Preview Section -->
-    <section class="about-preview" id="about">
-      <div class="container about-grid">
-        <div class="about-image">
-          <img
-            src="https://images.unsplash.com/photo-1567880905822-56f8e06fe630?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-            alt="Cozy interior of Café Étoile with curved counter and warm seating"
-            width="550"
-            loading="lazy"
-          >
-        </div>
-        <div class="about-content">
-          <p class="section-tag">About Us</p>
-          <h2>Inspired by Parisian Evenings</h2>
-          <p>
-            Named after the French word for <em>star</em>, Café Étoile was created as a
-            neighborhood sanctuary where every guest can slow down and savor the moment.
-            Whether you are grabbing a morning espresso or lingering over dessert, you are
-            always welcome at our table.
-          </p>
-          <a href="about.html" class="btn btn-outline-dark">Read Our Story</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Café Gallery Section -->
-    <section class="gallery" id="gallery">
+    <!-- Guest Reviews Section -->
+    <section class="section reviews-section" aria-labelledby="reviewsHeading">
       <div class="container">
         <div class="section-header">
-          <p class="section-tag">Inside Café Étoile</p>
-          <h2>Moments from Our Café</h2>
-          <p>Fresh pours, warm pastries, and peaceful corners waiting for you.</p>
+          <p class="section-eyebrow">Guest Notes</p>
+          <h2 id="reviewsHeading">What Our Regulars Say</h2>
+          <p>Warm words from the people who make our tables feel like home.</p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img
-              src="https://images.unsplash.com/photo-1572829584270-b5fd91a5d1d2?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Cup of cappuccino with latte art on a wooden café table"
-              width="350"
-              loading="lazy"
-            >
-          </figure>
-          <figure class="gallery-item">
-            <img
-              src="https://images.unsplash.com/photo-1706973912081-3c19ff61d8c9?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Freshly baked plate of golden brown croissants"
-              width="350"
-              loading="lazy"
-            >
-          </figure>
-          <figure class="gallery-item">
-            <img
-              src="https://images.unsplash.com/photo-1694874614836-96c5f47fc221?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Small round wooden café table with shelves of coffee beans"
-              width="350"
-              loading="lazy"
-            >
-          </figure>
-          <figure class="gallery-item">
-            <img
-              src="https://images.unsplash.com/photo-1616534900631-c875e41ab2c8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-              alt="Delicate French éclairs plated with tea and lavender"
-              width="350"
-              loading="lazy"
-            >
-          </figure>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;The butter croissants taste like a morning in Paris, and the cold brew is easily the smoothest in town.&rdquo;</p>
+            <div class="review-author">&mdash; Ananya S.</div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;My favorite weekend spot to bring a book. Soft music, sunlit corners, and genuinely friendly baristas.&rdquo;</p>
+            <div class="review-author">&mdash; Rohan K.</div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>&ldquo;Tried the Morning Platter with the Signature Latte—warm, thoughtful, and completely worth the visit.&rdquo;</p>
+            <div class="review-author">&mdash; Meera P.</div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Visit / Hours Banner -->
-    <section class="visit-banner" id="visit">
-      <div class="container visit-grid">
-        <div class="visit-info">
-          <p class="section-tag">Drop By</p>
-          <h2>Visit Café Étoile</h2>
-          <p>124 Rue de la Lumière, Coffee District</p>
-          <p><strong>Phone:</strong> (555) 234-5678</p>
+    <!-- Contact & Visit Section -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Visit Us</p>
+          <h2 id="contactHeading">Find Us &amp; Say Hello</h2>
+          <p>Drop in anytime or send a quick table request below.</p>
         </div>
-        <div class="visit-hours">
-          <h3>Opening Hours</h3>
-          <ul>
-            <li><span>Monday – Friday:</span> 7:30 AM – 8:00 PM</li>
-            <li><span>Saturday:</span> 8:00 AM – 9:00 PM</li>
-            <li><span>Sunday:</span> 8:30 AM – 6:00 PM</li>
-          </ul>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3>Café Étoile</h3>
+            <div class="info-row">
+              <span class="info-label">Address</span>
+              <p>24 Maple Street, Near Central Park</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Opening Hours</span>
+              <p>Monday &ndash; Sunday: 8:00 AM &ndash; 9:00 PM</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Phone</span>
+              <p>+91 98765 43210</p>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <p>hello@cafeetoile.example</p>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Reserve a Table or Message Us</h3>
+            <p class="form-sub">Static demo form—shows instant confirmation in your browser.</p>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="guestName">Your Name</label>
+                  <input type="text" id="guestName" placeholder="e.g., Priya Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="guestEmail">Email</label>
+                  <input type="email" id="guestEmail" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="guestMessage">Message / Preferred Time</label>
+                <textarea
+                  id="guestMessage"
+                  placeholder="Table for 2 this Saturday around 5:00 PM..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Request</button>
+              <p class="form-message" id="contactMessage" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- Newsletter Signup Section (great for JS validation) -->
-    <section class="newsletter" id="newsletter">
-      <div class="container newsletter-content">
-        <h2>Join the Étoile Circle</h2>
-        <p>Subscribe for seasonal drink launches, fresh pastry alerts, and weekend tasting invites.</p>
-        <form class="newsletter-form" id="newsletter-form" novalidate>
-          <label for="newsletter-email" class="sr-only">Email address</label>
-          <input
-            type="email"
-            id="newsletter-email"
-            name="email"
-            placeholder="Enter your email address"
-            required
-          >
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
-        <!-- JS teammate can display validation/confirmation text here -->
-        <p class="form-message" id="newsletter-message" aria-live="polite"></p>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo footer-logo">Café <span>Étoile</span></a>
-        <p>Freshly roasted coffee, handcrafted French pastries, and a warm corner waiting just for you.</p>
-      </div>
-
-      <div class="footer-links">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-contact">
-        <h3>Contact</h3>
-        <ul>
-          <li>124 Rue de la Lumière</li>
-          <li>hello@cafeetoile.com</li>
-          <li>(555) 234-5678</li>
-        </ul>
-      </div>
-
-      <div class="footer-social">
-        <h3>Follow Us</h3>
-        <ul>
-          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
-        </ul>
-      </div>
+  <!-- Footer -->
+  <footer>
+    <p class="footer-brand">Café Étoile</p>
+    <p class="footer-meta">
+      24 Maple Street &bull; Open Daily: 8:00 AM &ndash; 9:00 PM
+    </p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#contact">Contact</a>
     </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 Café Étoile. All rights reserved. Photos via Unsplash.</p>
-    </div>
+    <p class="copyright">&copy; 2026 Café Étoile. All rights reserved.</p>
   </footer>
 
-  <!-- Link to teammate's JavaScript file (update path if inside a js/ folder) -->
-  <script src="script.js"></script>
+  <!-- Client-side Interactivity (No Backend Needed) -->
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Close mobile menu after clicking a link
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Menu Category Tabs
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const menuPanels = document.querySelectorAll(".menu-grid");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = `tab-${btn.dataset.tab}`;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        menuPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== target);
+        });
+      });
+    });
+
+    // Highlight active nav link on scroll
+    const sectionIds = ["home", "about", "menu", "contact"];
+    const navAnchors = Array.from(navLinks.querySelectorAll('a:not(.btn)[href^="#"]'));
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 130;
+      let currentId = "home";
+
+      sectionIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      });
+
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    });
+
+    // Contact Form Feedback (client-side only)
+    const contactForm = document.getElementById("contactForm");
+    const contactMessage = document.getElementById("contactMessage");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const email = document.getElementById("guestEmail").value.trim();
+      const msg = document.getElementById("guestMessage").value.trim();
+
+      if (!name || !email.includes("@") || !msg) {
+        contactMessage.textContent = "Please fill in your name, a valid email, and a message.";
+        return;
+      }
+
+      contactMessage.textContent = `Thank you, ${name}! Your request has been noted (demo mode).`;
+      contactForm.reset();
+    });
+  </script>
 </body>
 </html>
 
