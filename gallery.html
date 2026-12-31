@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Café Étoile</title>
+
+  <!-- Google Fonts for a warm, artisanal cafe aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body class="cafe-gallery">
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html#home" class="brand">Café <span>Étoile</span></a>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        &#9776;
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="index.html#contact" class="btn btn-primary btn-sm">Reserve</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Our Cafe in Frames</p>
+      <h1>Warm Cups, Flaky Bakes &amp; Cozy Corners</h1>
+      <p>
+        Take a peek inside Café Étoile—from handcrafted morning lattes
+        and oven-fresh croissants to the calm ambiance waiting for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery Main Section -->
+  <main>
+    <section class="gallery-section" aria-labelledby="galleryHeading">
+      <div class="section-header">
+        <h2 id="galleryHeading">Photo Gallery</h2>
+        <p>Filter by category or click any photo to view it up close.</p>
+      </div>
+
+      <!-- Category Filter Controls -->
+      <div class="filter-bar" role="group" aria-label="Filter gallery images">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="coffee">Coffee</button>
+        <button class="filter-btn" data-filter="pastries">Pastries</button>
+        <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+      </div>
+
+      <!-- Gallery Grid (Replace image src URLs with local files like images/photo1.jpg if desired) -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Coffee 1 -->
+        <article
+          class="gallery-card"
+          data-category="coffee"
+          data-title="Signature Latte Art"
+          data-desc="Velvety steamed milk poured over our house double espresso."
+          tabindex="0"
+          role="button"
+          aria-label="View Signature Latte Art"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1741061437219-4432960a27c0?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Warm cup of latte with foam art on a cafe table"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Coffee</span>
+            <h3 class="card-title">Signature Latte Art</h3>
+          </div>
+        </article>
+
+        <!-- Ambiance 1 -->
+        <article
+          class="gallery-card"
+          data-category="ambiance"
+          data-title="Cozy Bakery Corner"
+          data-desc="Shelves stocked with daily bakes, house jams, and soft lighting."
+          tabindex="0"
+          role="button"
+          aria-label="View Cozy Bakery Corner"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1749996089724-268703b8c4dc?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Cozy cafe interior with baked goods and shelves of jars"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Ambiance</span>
+            <h3 class="card-title">Cozy Bakery Corner</h3>
+          </div>
+        </article>
+
+        <!-- Pastries 1 -->
+        <article
+          class="gallery-card"
+          data-category="pastries"
+          data-title="Butter Croissant &amp; Brew"
+          data-desc="Crisp, golden layers baked fresh every morning alongside rich espresso."
+          tabindex="0"
+          role="button"
+          aria-label="View Butter Croissant and Brew"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1718925830719-0f72c8544d03?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Golden croissant on a white plate beside a cup of coffee"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Pastries</span>
+            <h3 class="card-title">Butter Croissant &amp; Brew</h3>
+          </div>
+        </article>
+
+        <!-- Coffee 2 -->
+        <article
+          class="gallery-card"
+          data-category="coffee"
+          data-title="Slow Morning Iced Coffee"
+          data-desc="Chilled espresso served crisp for relaxed afternoon reading."
+          tabindex="0"
+          role="button"
+          aria-label="View Slow Morning Iced Coffee"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1784639694735-af4cd4d95092?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Iced coffee beside an open magazine on a wooden table"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Coffee</span>
+            <h3 class="card-title">Slow Morning Iced Coffee</h3>
+          </div>
+        </article>
+
+        <!-- Pastries 2 -->
+        <article
+          class="gallery-card"
+          data-category="pastries"
+          data-title="Artisan Breakfast Spread"
+          data-desc="Fresh breads, seasonal pastries, and weekend brunch favorites."
+          tabindex="0"
+          role="button"
+          aria-label="View Artisan Breakfast Spread"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1528699633788-424224dc89b5?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Assorted pastries, bread, and morning coffee on a wooden table"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Pastries</span>
+            <h3 class="card-title">Artisan Breakfast Spread</h3>
+          </div>
+        </article>
+
+        <!-- Ambiance 2 -->
+        <article
+          class="gallery-card"
+          data-category="ambiance"
+          data-title="The Espresso Bar"
+          data-desc="Where single-origin beans are freshly ground and pulled to order."
+          tabindex="0"
+          role="button"
+          aria-label="View The Espresso Bar"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1771681208411-37d088e04ff9?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Modern cafe counter featuring espresso machine and pastries"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Ambiance</span>
+            <h3 class="card-title">The Espresso Bar</h3>
+          </div>
+        </article>
+
+        <!-- Pastries 3 -->
+        <article
+          class="gallery-card"
+          data-category="pastries"
+          data-title="Classic Paris Pairing"
+          data-desc="A creamy latte served with our signature flaky breakfast croissant."
+          tabindex="0"
+          role="button"
+          aria-label="View Classic Paris Pairing"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1530174883092-c2a7aa3f1cfe?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Latte art cup next to a freshly baked croissant"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Pastries</span>
+            <h3 class="card-title">Classic Paris Pairing</h3>
+          </div>
+        </article>
+
+        <!-- Coffee 3 -->
+        <article
+          class="gallery-card"
+          data-category="coffee"
+          data-title="Cold Brew Tasting Tray"
+          data-desc="Chilled small-batch brew presented with origin tasting notes."
+          tabindex="0"
+          role="button"
+          aria-label="View Cold Brew Tasting Tray"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1715963098612-355784b06e22?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI3fHx8ZW58MHx8fHx8"
+            alt="Glass of iced coffee on a wooden tray with tasting card"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Coffee</span>
+            <h3 class="card-title">Cold Brew Tasting Tray</h3>
+          </div>
+        </article>
+
+        <!-- Ambiance 3 -->
+        <article
+          class="gallery-card"
+          data-category="ambiance"
+          data-title="Greenery &amp; Sweet Displays"
+          data-desc="Natural light, indoor plants, and a curated case of desserts."
+          tabindex="0"
+          role="button"
+          aria-label="View Greenery and Sweet Displays"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1779258355887-b1cd7b278b82?fm=jpg&q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Cafe interior with dessert display case and tall potted plants"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <span class="card-tag">Ambiance</span>
+            <h3 class="card-title">Greenery &amp; Sweet Displays</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image preview"
+  >
+    <button
+      class="lightbox-btn lightbox-close"
+      id="lightboxClose"
+      aria-label="Close preview"
+    >
+      &times;
+    </button>
+    <button
+      class="lightbox-btn lightbox-prev"
+      id="lightboxPrev"
+      aria-label="Previous image"
+    >
+      &#8249;
+    </button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+    <button
+      class="lightbox-btn lightbox-next"
+      id="lightboxNext"
+      aria-label="Next image"
+    >
+      &#8250;
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-brand">Café Étoile</p>
+    <p class="footer-meta">
+      24 Maple Street &bull; Open Daily: 8:00 AM &ndash; 9:00 PM
+    </p>
+    <div class="footer-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <p class="copyright">&copy; 2026 Café Étoile. All rights reserved.</p>
+  </footer>
+</body>
+</html>
